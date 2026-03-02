@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProCheat | CS2 Elite Performance Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0a0a0c;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            /* Standard property for future-proofing */
+            background-clip: text; 
+            /* Vendor prefix required for current browser support */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+        }
+
+        .slide-container {
+            display: block;
+            overflow: hidden;
+            position: relative;
+            height: 1.5em;
+            width: 100%;
+            margin-top: 0.25rem;
+        }
+
+        .slide-list {
+            display: flex;
+            width: 400%;
+            animation: slide-left 12s cubic-bezier(0.85, 0, 0.15, 1) infinite;
+        }
+
+        .slide-item {
+            width: 25%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes slide-left {
+            0%, 20% { transform: translateX(0); }
+            25%, 45% { transform: translateX(-25%); }
+            50%, 70% { transform: translateX(-50%); }
+            75%, 95% { transform: translateX(-75%); }
+            100% { transform: translateX(0); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .download-btn {
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.6);
+        }
+
+        #modal {
+            display: none;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .status-dot {
+            height: 6px;
+            width: 6px;
+            background-color: #10b981;
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 8px #10b981;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="hero-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-500/20">P</div>
+            <span class="text-xl font-bold tracking-tight uppercase italic">Pro<span class="text-blue-500">Cheat</span></span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+            <a href="#" class="hover:text-white transition">Features</a>
+            <a href="#" class="hover:text-white transition">VAC Status</a>
+            <a href="#" class="hover:text-white transition">Cloud Configs</a>
+            <a href="#" class="hover:text-white transition">Support</a>
+        </div>
+        <button class="px-5 py-2 rounded-full border border-gray-700 text-sm hover:bg-white hover:text-black transition font-semibold">Client Login</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="max-w-7xl mx-auto px-8 pt-16 pb-32 text-center">
+        <div class="status-badge mb-8">
+            <span class="status-dot animate-pulse"></span>
+            VAC LIVE: BYPASSED (v2.4.1)
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight overflow-hidden leading-tight">
+            The World's Best <br>
+            <div class="slide-container">
+                <div class="slide-list">
+                    <div class="slide-item"><span class="gradient-text">Undetectable CS2 Cheat.</span></div>
+                    <div class="slide-item"><span class="gradient-text">Open Source Hack.</span></div>
+                    <div class="slide-item"><span class="gradient-text">CS2 Legit Software.</span></div>
+                    <div class="slide-item"><span class="gradient-text">AI-Powered ESP.</span></div>
+                </div>
+            </div>
+        </h1>
+
+        <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+            Unleash elite-tier performance with the most advanced external CS2 suite. Engineered for stealth, optimized for competition.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+            <button onclick="openModal()" class="download-btn w-full sm:w-auto px-10 py-4 rounded-xl font-bold text-lg flex items-center justify-center space-x-3">
+                <i class="fas fa-bolt"></i>
+                <span>Get Started Now</span>
+            </button>
+            <button class="w-full sm:w-auto px-10 py-4 rounded-xl bg-gray-800/50 border border-gray-700 font-bold text-lg hover:bg-gray-800 transition">
+                View Source Code
+            </button>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid md:grid-cols-3 gap-6 mt-24">
+            <div class="glass-card p-8 rounded-2xl text-left">
+                <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-500 mb-6 text-xl">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Kernel Driver</h3>
+                <p class="text-gray-400">Ring-0 memory access ensures zero footprint on user-mode anti-cheats. Total security, total silence.</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl text-left">
+                <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-500 mb-6 text-xl">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Humanized Aimbot</h3>
+                <p class="text-gray-400">Dynamic smoothing and curve-based movements that bypass server-side behavioral analysis.</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl text-left">
+                <div class="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center text-pink-500 mb-6 text-xl">
+                    <i class="fas fa-ghost"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Polymorphic Build</h3>
+                <p class="text-gray-400">Every single user receives a unique binary signature to prevent mass-detection events.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fake Download Modal -->
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#121214] border border-gray-800 w-full max-w-md rounded-2xl p-8 shadow-2xl">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold">ProCheat Loader</h2>
+                    <p class="text-xs text-gray-500 mt-1 font-mono uppercase tracking-tighter text-blue-400">Status: Waiting for Injection</p>
+                </div>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-white text-xl transition">&times;</button>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-black/40 rounded-lg p-4 font-mono text-[10px] text-blue-400/80 border border-gray-800 h-32 overflow-hidden flex flex-col justify-end">
+                    <div id="terminal-lines">
+                        > CS2.exe process located... [0x7FF3]<br>
+                        > Initializing driver mapping...<br>
+                        > Disabling VAC Live hooks... SUCCESS
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>Injecting Cheat Module</span>
+                        <span id="percent">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                        <div id="progress-bar" class="bg-blue-600 h-full w-0 transition-all duration-300 shadow-[0_0_10px_rgba(37,99,235,0.5)]"></div>
+                    </div>
+                </div>
+
+                <div id="status-msg" class="text-center text-gray-400 text-sm italic">
+                    Initializing secure channel...
+                </div>
+
+                <button id="final-btn" disabled class="w-full py-4 rounded-xl bg-gray-700 text-gray-400 font-bold transition-all cursor-not-allowed uppercase tracking-widest text-sm">
+                    Waiting...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-gray-900 py-12 text-center text-gray-500 text-sm">
+        <p>&copy; 2024 ProCheat | For Educational Purposes Only. <br> No association with Valve or Counter-Strike 2.</p>
+    </footer>
+
+    <script>
+        function openModal() {
+            document.getElementById('modal').style.display = 'flex';
+            startFakeProgress();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function startFakeProgress() {
+            const bar = document.getElementById('progress-bar');
+            const percent = document.getElementById('percent');
+            const terminal = document.getElementById('terminal-lines');
+            const statusMsg = document.getElementById('status-msg');
+            const finalBtn = document.getElementById('final-btn');
+            
+            bar.style.width = '0%';
+            percent.innerText = '0%';
+            terminal.innerHTML = '> CS2.exe process located... [0x7FF3]<br>> Initializing driver mapping...<br>> Disabling VAC Live hooks... SUCCESS';
+            statusMsg.innerText = "Securing session data...";
+            statusMsg.classList.remove('text-green-500');
+            finalBtn.disabled = true;
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    statusMsg.innerText = "Injection complete. External overlay ready.";
+                    statusMsg.classList.add('text-green-500');
+                    finalBtn.innerText = "Open Cheat UI";
+                    finalBtn.classList.remove('bg-gray-700', 'text-gray-400', 'cursor-not-allowed');
+                    finalBtn.classList.add('bg-blue-600', 'text-white', 'hover:bg-blue-500');
+                    finalBtn.disabled = false;
+                    
+                    finalBtn.onclick = () => {
+                        window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+                    };
+                }
+                bar.style.width = progress + '%';
+                percent.innerText = Math.floor(progress) + '%';
+                
+                if (progress > 30 && !terminal.innerText.includes('Encryption')) {
+                    terminal.innerHTML += '<br>> Encryption layers generated...';
+                }
+                if (progress > 60 && !terminal.innerText.includes('Sandbox')) {
+                    terminal.innerHTML += '<br>> Sandbox environment established...';
+                }
+                if (progress > 85 && !terminal.innerText.includes('Handshake')) {
+                    terminal.innerHTML += '<br>> Server handshake verified.';
+                }
+            }, 300);
+        }
+    </script>
+</body>
+</html>
